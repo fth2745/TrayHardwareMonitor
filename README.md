@@ -1,273 +1,115 @@
-# ⚡ Tray Hardware Monitor (v2.1)
+# Tray Hardware Monitor
 
 <p align="center">
   <img src="https://img.shields.io/badge/.NET-8.0_Desktop-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 8" />
-  <img src="https://img.shields.io/badge/Platform-Windows_10%20%7C%2011-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
-  <img src="https://img.shields.io/badge/Version-2.1.0-blue?style=for-the-badge" alt="Version 2.1.0" />
-  <img src="https://img.shields.io/badge/UI-Bento_v2_Modular-00B4D8?style=for-the-badge" alt="Bento UI v2" />
-  <img src="https://img.shields.io/badge/RAM_Footprint-~42--78_MB_Private-success?style=for-the-badge" alt="RAM Footprint" />
+  <img src="https://img.shields.io/badge/Platform-Windows_11_%7C_10-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Version-2.2.0-0078D4?style=for-the-badge" alt="Version 2.2.0" />
+  <img src="https://img.shields.io/badge/CPU_Idle-~0.07%25-success?style=for-the-badge" alt="CPU Footprint" />
+  <img src="https://img.shields.io/badge/Private_RAM-~66_MB-success?style=for-the-badge" alt="RAM Footprint" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local-success?style=for-the-badge" alt="100% Local" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License" />
-  <img src="https://img.shields.io/badge/Privacy-100%25_Offline-success?style=for-the-badge" alt="100% Offline" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/fth2745/TrayHardwareMonitor/releases">
-    <img src="https://img.shields.io/badge/⬇️_Hemen_İndir-TrayHardwareMonitor_v2.1.0.zip_(Hazır_Çalıştır)-00B4D8?style=for-the-badge&logo=windows&logoColor=white" alt="Hemen İndir v2.1.0" />
+  <a href="https://github.com/fth2745/TrayHardwareMonitor/releases/latest">
+    <img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_Son_S%C3%BCr%C3%BCm%C3%BC_%C4%B0ndir-v2.2.0_(win--x64)-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download v2.2.0" />
   </a>
 </p>
 
 <p align="center">
-  <b>Sistem tepsisinde çalışan ultra hafif, dinamik simgeli, UAC uyarısız başlangıç destekli Windows masaüstü aracı ve Apple / NZXT CAM esintili modern Bento UI v2 yerel web telemetri kontrol merkezi.</b>
+  <b>Bilgisayarınızı izlemek için bilgisayarınızı yormanız gerekmiyor.</b><br/>
+  Windows 11 için tasarlanmış, boşta <b>%0,07 CPU</b> ve <b>66 MB RAM</b> tüketen sistem tepsisi donanım izleyicisi ve yerel ağ telemetri paneli.
 </p>
 
 ---
 
-## 📑 İçindekiler
-1. [Projenin Amacı ve Vizyonu](#-projenin-amacı-ve-vizyonu)
-2. [Sistem Mimarisi ve Katmanlar](#-sistem-mimarisi-ve-katmanlar)
-   - [Katman 1: Donanım Algılama ve Sürücü Katmanı](#katman-1-donanım-algılama-ve-sürücü-katmanı)
-   - [Katman 2: Windows Sistem Tepsisi ve Yerel Masaüstü](#katman-2-windows-sistem-tepsisi-ve-yerel-masaüstü)
-   - [Katman 3: Yerel HTTP REST & Ring Buffer Motoru](#katman-3-yerel-http-rest--ring-buffer-motoru)
-   - [Katman 4: Bento UI v2 Web Telemetri Ön Yüzü](#katman-4-bento-ui-v2-web-telemetri-ön-yüzü)
-   - [Katman 5: Mobil Web İzleme ve Saf C# QR Kod Motoru](#katman-5-mobil-web-izleme-ve-saf-c-qr-kod-motoru)
-3. [Öne Çıkan Özellikler](#-öne-çıkan-özellikler)
-4. [Bellek (RAM) ve Performans Analizi](#-bellek-ram-ve-performans-analizi)
-5. [Dizin ve Dosya Yapısı](#-dizin-ve-dosya-yapısı)
-6. [REST API Uç Noktaları](#-rest-api-uç-noktaları)
-7. [Kurulum ve Çalıştırma](#-kurulum-ve-çalıştırma)
-8. [Kaynak Koddan Derleme](#-kaynak-koddan-derleme)
-9. [Güvenlik ve Gizlilik](#-güvenlik-ve-gizlilik)
-10. [Lisans](#-lisans)
+## Neden Var?
+
+Oyun oynarken veya render alırken sıcaklığı öğrenmek için açtığınız geleneksel izleme yazılımlarının çoğu, arka planda yüzlerce megabayt bellek tüketir, reklam ve telemetri taşır, üstüne bir de sisteminizle yarışır.
+
+**Tray Hardware Monitor** tek bir soruya odaklanarak yazıldı: *Gerçek zamanlı donanım verisi, Windows'un kendi yerel araçları kadar sessiz ve hızlı olabilir mi?*
+
+- **Sıfır bulut, sıfır telemetri:** Tüm veriler yalnızca bilgisayarınızda ve isteğe bağlı olarak yerel ağınızda (`LAN`) kalır.
+- **Merkezi yoklama motoru:** Web paneli veya detay penceresi kapalıyken gereksiz donanım taraması yapılmaz; `Storage` (S.M.A.R.T.) sensörleri diskleri uyandırmamak için varsayılan olarak 5 dakikada bir okunur.
+- **Tek tıkla tam kontrol:** Canlı tepsi simgesi, hover mini özet kartı, sekmeli masaüstü raporu, işlem izleyici, proaktif alarmlar ve tarayıcı tabanlı Bento UI v2 kontrol merkezi.
 
 ---
 
-## 🎯 Projenin Amacı ve Vizyonu
+## Gerçek Ölçüm Sonuçları (v2.1 → v2.2)
 
-AIDA64, NZXT CAM, Corsair iCUE veya HWMonitor gibi geleneksel donanım izleme yazılımları; arka planda yüksek bellek/CPU tüketimi, karmaşık lisanslama gereksinimleri, kullanıcıyı rahatsız eden telemetri veri gönderimleri ve hantal arayüzlerle çalışır.
+Aynı makinede 30 saniyelik canlı `PrivateMemorySize64` ve `TotalProcessorTime` ölçümü (`measure.ps1`, yalnızca tepsi modu):
 
-**Tray Hardware Monitor**, bu sorunlara modern bir yanıt olarak geliştirilmiştir:
-- **Sıfır Telemetri:** Hiçbir veri buluta veya dış sunuculara gönderilmez. %100 yerel ve çevrimdışı çalışır.
-- **Düşük Kaynak Tüketimi:** Boşta <%0.1 CPU ve ~42-78 MB Private RAM ile sisteminizi asla yormaz.
-- **Bento UI v2:** Tarayıcı üzerinden açılan, mobil cihazlarla uyumlu, 60 FPS akıcı eğriler ve modüler donanım kartları sunan ödüllü Bento Grid tasarım dili.
-- **Oyun ve Çalışma Dostu:** Ekranınızı kaplamaz; sistem tepsisinde canlı simge olarak yaşar, fareyle üzerine gelindiğinde pürüzsüz bir HUD kartı açar, istendiğinde tek tıkla mobil ekrana yansıtılır.
-
----
-
-## 🏛️ Sistem Mimarisi ve Katmanlar
-
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                   Bento UI v2 Web Arayüzü (HTML5 / CSS / ES6)           │
-│   [6 Sabit Özet Kartı]  [4 M1 Varyantı]  [60 FPS Lead Dot Lerp]        │
-│   [Masaüstü 2/3 Sütun]  [Mobil Dikey Tekli / Yatay Çift Sütun]          │
-└───────────────────────────────────▲────────────────────────────────────┘
-                                    │ HTTP / JSON API (Port 8085)
-┌───────────────────────────────────┴────────────────────────────────────┐
-│          Yerel HTTP Sunucusu (WebServerService - TcpListener)          │
-│   - URLACL gerektirmeyen saf C# soket motoru                           │
-│   - 15 Dakikalık Halka Tamponu (Ring Buffer - 900 Örnek)               │
-│   - REST API: /api/stats, /api/v2/history, /api/v2/config              │
-└───────────────────────────────────▲────────────────────────────────────┘
-                                    │
-┌───────────────────────────────────┴────────────────────────────────────┐
-│        TrayHardwareMonitor Çekirdeği (WinForms + .NET 8 Desktop)        │
-│   - TrayApplicationContext: Dinamik Tepsi Simgesi (GDI+ 32x32)         │
-│   - MiniSummaryForm: Fare Üzerine Gelince Açılan Fade HUD Kartı        │
-│   - DetailForm: Ağaç Yapılı Detaylı Sensör İnceleme Tablosu            │
-│   - StartupManager: Windows Task Scheduler UAC'siz Başlangıç           │
-│   - QrCodeHelper: Üçüncü parti kütüphanesiz Saf C# QR Oluşturucu       │
-└───────────────────────────────────▲────────────────────────────────────┘
-                                    │
-┌───────────────────────────────────┴────────────────────────────────────┐
-│               Donanım Katmanı (LibreHardwareMonitorLib)                │
-│   - Ring-0 Kernel Sürücüsü: WinRing0 / InpOutx64                        │
-│   - CPU: Sıcaklık, Saat Frekansı, Güç (W), Voltaj (Vcore), Yük         │
-│   - GPU: Çekirdek Sıcaklığı, Hotspot, Bellek Sıcaklığı, Fan RPM, Güç   │
-│   - RAM & DIMM: Toplam Yük, Kullanılan/Boş GB, DIMM SPD Sensörleri     │
-│   - Anakart & Fanlar: Super I/O Yonga Setleri (Nuvoton/ITE), 7+ Fan    │
-└────────────────────────────────────────────────────────────────────────┘
-```
-
-### Katman 1: Donanım Algılama ve Sürücü Katmanı
-- [`HardwareMonitorService.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/Services/HardwareMonitorService.cs): `LibreHardwareMonitorLib` kütüphanesini yönetir.
-- CPU (AMD Ryzen & Intel Core), GPU (NVIDIA GeForce, AMD Radeon, Intel Arc), Bellek kontrolcüsü, Anakart Super I/O yongaları (Nuvoton NCT6798D, ITE IT8688E vb.) ve depolama sürücülerini tarar.
-- Hatalı okumaları (örneğin bozuk I2C adreslerinden gelen `DIMM #3 \u0000\u0000` veya `0.0 °C` donanım limit sensörlerini) filtreler ve gerçek sensörleri kullanıcıya temiz olarak sunar.
-
-### Katman 2: Windows Sistem Tepsisi ve Yerel Masaüstü
-- **Canlı Dinamik Simge ([`IconRenderer.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/Helpers/IconRenderer.cs)):** 32x32 piksel `Bitmap` üzerine Windows GDI+ ile anlık sıcaklık veya kullanım değerini yazar. Değer aralığına göre otomatik renk kodlaması uygular:
-  - 🟢 **Yeşil:** < 60°C (Normal)
-  - 🟠 **Turuncu:** 60°C – 79°C (Orta / Yük Altında)
-  - 🔴 **Kırmızı:** ≥ 80°C (Yüksek Sıcaklık)
-- **Mini Özet Kartı ([`MiniSummaryForm.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/UI/MiniSummaryForm.cs)):** Fare tepsi simgesi üzerinde 800ms bekletildiğinde yumuşak bir fade-in animasyonu ile görev çubuğunun hemen üzerinde açılır; CPU, GPU, RAM ve Fan özetlerini gösterir.
-- **Detaylı HWMonitor Ağacı ([`DetailForm.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/UI/DetailForm.cs)):** Anlık, Minimum, Maksimum ve Ortalama değerleri hiyerarşik ağaç tablosunda listeler. Canlı metin filtreleme ve tek tıkla panoya kopyalama imkanı tanır.
-- **UAC Uyarısız Başlangıç ([`StartupManager.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/Services/StartupManager.cs)):** Windows Görev Zamanlayıcısı'na (`Task Scheduler`) en yüksek ayrıcalıklarla (`HighestAvailable`) görev kaydı açar. Böylece bilgisayar her açıldığında kullanıcıya **UAC "Evet/Hayır" onay kutusu sormadan** sessizce sistem tepsisinde başlar.
-
-### Katman 3: Yerel HTTP REST & Ring Buffer Motoru
-- [`WebServerService.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/Services/WebServerService.cs): Windows'un kısıtlayıcı `HttpListener` izinlerine (`netsh http add urlacl`) bağımlı kalmamak adına saf .NET `TcpListener` tabanlı mimariyle geliştirilmiştir.
-- Yerel ağdaki istemcilere HTML, CSS, ES6 modülleri ve SVG kaynaklarını doğrudan sunar.
-- **Sunucu Tarafı Halka Tamponu (Ring Buffer):** Her sensör için 1 saniyelik aralıklarla 900 adet örnek (15 dakikalık tam geçmiş) bellekte saklanır. Tarayıcı açıldığında veya sayfa yenilendiğinde grafiğin baştan dolmasını beklemeden son 15 dakikalık geçmiş anında ekrana çizilir.
-
-### Katman 4: Bento UI v2 Web Telemetri Ön Yüzü
-- **6 Sabit Donanım Kartı:**
-  1. `w_cpu`: İşlemci (CPU) Özeti (Sıcaklık, Hız, Güç, Vcore, Yük).
-  2. `w_gpu`: Ekran Kartı (GPU) Özeti (Sıcaklık, Yük, Güç, Saat, Voltaj, Fanlar).
-  3. `w_ram`: Bellek (RAM) & DIMM SPD Sıcaklıkları (Kullanım %, Kullanılan/Kalan GB, Modül Sıcaklıkları).
-  4. `w_board`: Anakart Özeti (Sensör sıcaklıkları, +3.3V, AVCC, 3VSB voltaj hatları).
-  5. `w_psu`: Güç Tüketimi (PSU) Özeti (Tahmini toplam sistem tüketimi, CPU & GPU tüketim payları).
-  6. `w_fans`: Kasa Fanları & Soğutma (Kasa içi tüm fanların devirlerini dairesel halka HUD'larla gösterir).
-- **4 Değiştirilebilir M1 Görünüm Varyantı:**
-  - 🎨 **Hibrit Dalga:** Canlı 60 FPS Bezier sparkline eğrisi + milimetrik hizalı 5 satırlı ilerleme tablosu.
-  - 🎨 **HUD Kutuları:** NZXT CAM esintili, 5 adet cam efektli kompakt kutucuk.
-  - 🎨 **Minimalist:** Saf tipografi, büyük metrik vurgusu ve dinamik delta çipleri.
-  - 🎨 **Kadranlı:** 240° dairesel SVG ibre ve uydu metrikleri.
-- **Masaüstü ve Mobil Uyumu:**
-  - **Masaüstü:** 2 Sütun (İkili) ve 3 Sütun (Üçlü) yerleşim seçenekleri.
-  - **Mobil Dikey (Portrait):** Kartlar sıkışmadan, tek sütun halinde rahat ve ferah bir dizilimde sunulur.
-  - **Mobil Yatay (Landscape):** Telefon yan çevrildiğinde arayüz otomatik olarak 2 sütunlu düzene adapte olur.
-
-### Katman 5: Mobil Web İzleme ve Saf C# QR Kod Motoru
-- [`QrCodeHelper.cs`](file:///c:/Users/Fatih/Desktop/Program/TrayHardwareMonitor/Helpers/QrCodeHelper.cs): Hiçbir harici kütüphane (ZXing vb.) kullanmadan, QR Code Specification (ISO/IEC 18004) standardını saf C# ile uygular (Reed-Solomon hata düzeltme kodlayıcısı dahildir).
-- Bilgisayarın yerel ağ IP'sini (`192.168.x.x:8085`) tespit eder ve tek tıkla QR kod penceresini açar. Telefon kamerasıyla okutulduğu an mobil telemetri paneli devreye girer.
+| Metrik | v2.1 (Baseline) | v2.2 (Güncel) | Değişim |
+| :--- | :---: | :---: | :---: |
+| **CPU — Ortalama** | %0,209 | **%0,067** | **-%68 (3,1× daha düşük)** |
+| **CPU — Maksimum** | %0,965 | **%0,194** | **-%80 (5,0× daha düşük)** |
+| **Private RAM — Ortalama** | 68,1 MB | **65,8 MB** | **-2,3 MB** |
+| **Private RAM — Maksimum** | 76,2 MB | **68,0 MB** | **-8,2 MB (-%10,8)** |
 
 ---
 
-## ⚡ Bellek (RAM) ve Performans Analizi
+## Öne Çıkan Özellikler
 
-Uygulama, oyun oynarken veya yoğun render/kodlama süreçlerinde arka planda varlığını unutturacak seviyede hafif çalışmak üzere tasarlanmıştır.
+### Masaüstü Deneyimi (Windows 11)
+- **Canlı Tepsi Simgesi:** 32×32 piksel GDI+ simge; seçtiğiniz sensörü anlık değer ve otomatik renk koduyla (`Yeşil` / `Turuncu` / `Kırmızı`) gösterir. Değer değişmedikçe yeniden çizilmez.
+- **Gelişmiş Hover Özet Kartı (`MiniSummaryForm`):** İmleci simge üzerinde beklettiğinizde yuvarlak köşeli HUD kartı açılır; sabitlenmiş sensörler, sıcaklık/yük mini çubukları, en çok CPU/RAM kullanan ilk 3 işlem, disk sağlığı özeti ve aktif seans sayacı görünür.
+- **Sekmeli Detay Penceresi (`DetailForm`):**
+  - **Donanım Sensörleri:** Sol donanım ağacı, sağda ızgara çizgisiz owner-draw sensör tablosu (Anlık, Min, Maks, Ortalama), canlı arama ve sağ tıkla sabitleme.
+  - **İşlemler & S.M.A.R.T.:** Top 5 CPU ve Top 5 RAM süreç listesi, kritik Windows süreç korumalı + onaylı **Görevi Sonlandır** ve disklerin sıcaklık / kalan ömür (`%`) göstergeleri.
+- **Seans Kaydı ve CSV Dışa Aktarma:** Tek tıkla kayıt başlatın/durdurun; süre, CPU/GPU sıcaklık min-ort-maks ve pik RAM/VRAM özetini UTF-8 CSV olarak kaydedin.
+- **Proaktif Alarmlar:** CPU, GPU, SSD sıcaklığı ve SSD kalan ömür kuralları; süre ve tekrar bekleme (`cooldown`) destekli, **uyarı sesi aç/kapa** seçenekli bildirimler.
+- **Canlı Sistem Teması:** Windows açık/koyu modunu ve vurgu rengini (`Accent`) yeniden başlatmadan takip eder; DWM yuvarlak köşeler ve koyu başlık çubuğu kullanır.
+- **UAC Uyarısız Otomatik Başlangıç:** `Task Scheduler` XML kaydı (`HighestAvailable`, `WorkingDirectory` tanımlı, pil/zaman sınırı kısıtları kapalı) sayesinde oturum açılışında sessizce başlar.
 
-### Canlı Çalışma Ölçümleri (Chrome Sayfası Hariç - Salt C# / .NET 8 Uygulaması):
-
-| Metrik | Boşta / Başlangıç Durumu | Aktif Telemetri & Web Sunucusu Açık | Açıklama |
-| :--- | :--- | :--- | :--- |
-| **Private Memory (Ayrılmış Net RAM)** | **~42.3 MB** | **~77.7 MB** | İşletim sisteminden doğrudan ayrılan net özel bellek. Tüm donanım sürücüleri, sensör ağacı ve 15 dakikalık halka tamponu bu alandadır. |
-| **Working Set (Toplam Çalışma Kümesi)** | **~98.4 MB** | **~154.8 MB** | Windows Görev Yöneticisi'nde görünen değer. .NET 8 JIT, paylaşılan DLL'ler (GDI+, WinForms, HidSharp) ve sayfa önbelleğini içerir. |
-| **CPU Tüketimi** | **< %0.1** | **%0.1 – %0.3** | 1 saniyelik yoklama döngüsü modern çok çekirdekli işlemcilerde neredeyse ölçülemez düzeydedir. |
-| **Web Sunucusu Soket İzi** | **~1.2 MB** | **~2.5 MB** | TcpListener saf thread-pool soketleri üzerinden çalıştığı için ek web sunucusu yükü getirmez. |
-
-> [!NOTE]
-> Chrome veya Edge gibi harici tarayıcılarda Bento UI v2 sekmesi açıldığında, tarayıcının kendi GPU hızlandırma ve V8 motoru bellek tüketimi tarayıcıya aittir. Tray Hardware Monitor arka plan servisi sabit olarak **~77 MB Private RAM** bandında kararlı kalır.
-
----
-
-## 📂 Dizin ve Dosya Yapısı
-
-```
-TrayHardwareMonitor/
-├── Helpers/                      # Yardımcı Sınıflar
-│   ├── IconRenderer.cs           # Görev çubuğu simgesi GDI+ çizim motoru
-│   ├── QrCodeHelper.cs           # Harici kütüphanesiz Saf C# QR Kod motoru
-│   └── SensorFormat.cs           # Birim ve sayı formatlama araçları
-├── Services/                     # Arka Plan Servisleri
-│   ├── HardwareMonitorService.cs # LibreHardwareMonitor donanım algılama servisi
-│   ├── StartupManager.cs         # Windows Görev Zamanlayıcı (UAC'siz başlangıç)
-│   └── WebServerService.cs       # TcpListener tabanlı yerel HTTP sunucusu
-├── UI/                           # Windows Forms Masaüstü Pencereleri
-│   ├── DetailForm.cs             # Detaylı donanım ağaç tablosu rapor penceresi
-│   ├── MiniSummaryForm.cs        # Hover mini özet HUD kartı (Fade animasyonlu)
-│   ├── SettingsForm.cs           # Uygulama ayarları iletişim kutusu
-│   ├── TrayApplicationContext.cs # Sistem tepsisi yaşam döngüsü yöneticisi
-│   └── WebRemoteForm.cs          # Mobil QR kod bağlantı penceresi
-├── UIv2/                         # Bento UI v2 Web Telemetri Ön Yüzü
-│   ├── index.html                # Tek sayfa modüler telemetri kabuğu
-│   ├── js/
-│   │   ├── app.js                # Durum yönetimi, veri döngüsü ve dashboard kontrolü
-│   │   ├── catalog-data.js       # Sensör katalog tanımları
-│   │   ├── popover.js            # Büyüteç detay popover kontrolü
-│   │   ├── charts/               # Modüler SVG/Canvas grafik motorları (A–X, M1)
-│   │   ├── services/             # Yapılandırma ve türetilmiş metrik servisleri
-│   │   └── ui/                   # Kart iskeletleri ve yardımcı UI bileşenleri
-│   └── styles/
-│       ├── components.css        # Kartlar, barlar, butonlar ve popover stilleri
-│       ├── layout.css            # Bento grid, masaüstü sütunları ve mobil medya sorguları
-│       └── tokens.css            # Renk paletleri, temalar ve tipografi değişkenleri
-├── docs/                         # GitHub Pages dokümantasyon ve tanıtım sayfası
-├── app.manifest                  # Windows 10/11 DPI farkındalığı ve yönetici hakları
-├── LICENSE                       # MIT Lisans Metni
-├── Program.cs                    # Uygulama giriş noktası ve tekil örnek mutex kontrolü
-├── Settings.cs                   # Kullanıcı tercihleri kalıcılık modeli
-└── TrayHardwareMonitor.csproj    # .NET 8 Proje Yapılandırması
-```
+### Yerel Web Paneli (Bento UI v2)
+- **Dahili HTTP Sunucusu (`TcpListener`):** URLACL izni gerektirmeden varsayılan `8085` portundan çalışır.
+- **15 Dakikalık Sunucu Geçmişi:** `TelemetryStore` son 900 örneği bellekte tutar; sayfa açıldığında grafikler beklemeden çizilir.
+- **Mobil QR Bağlantı:** `QRCoder` ile yerel ağ adresinizin QR kodunu üretir; telefondan kurulum gerektirmeden izleme sağlar.
+- **REST API:**
+  - `GET /api/stats` — Anlık sensör listesi ve istatistikler
+  - `GET /api/v2/history?window=60` — Sensör geçmiş serileri (`10..900` sn)
+  - `GET | POST /api/v2/config` — Arayüz yapılandırması (same-origin korumalı)
+  - `GET /api/ping` — Sağlık kontrolü
 
 ---
 
-## 🔌 REST API Uç Noktaları
+## Kurulum ve Kullanım
 
-Tray Hardware Monitor, yerel ağınızdaki diğer araçlarla (Home Assistant, Rainmeter, Stream Deck vb.) entegrasyon kurabilmeniz için basit ve hızlı bir JSON REST API sunar:
+### Gereksinimler
+- Windows 11 veya Windows 10 (64-bit)
+- [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
+- Düşük seviyeli donanım sensörleri için Yönetici hakları (`app.manifest` içinde tanımlıdır)
 
-### 1. `GET /api/stats`
-Sistemdeki tüm donanımları ve anlık sensör değerlerini döndürür.
-```json
-{
-  "uptimeSeconds": 7420,
-  "sensors": [
-    {
-      "id": "cpu_temp",
-      "hardware": "AMD Ryzen 7 7800X3D 8-Core Processor",
-      "name": "CPU Core",
-      "type": "Sıcaklık",
-      "value": 54.2,
-      "formattedValue": "54.2 °C",
-      "min": 42.0,
-      "formattedMin": "42.0 °C",
-      "max": 78.0,
-      "formattedMax": "78.0 °C",
-      "avg": 52.1,
-      "formattedAvg": "52.1 °C"
-    }
-  ]
-}
-```
-
-### 2. `GET /api/v2/history`
-Sunucuda biriken son 15 dakikalık halka tamponu geçmiş verisini sensör ID'lerine göre dizi halinde döner.
-
-### 3. `GET /api/v2/config` & `POST /api/v2/config`
-Bento UI panelinin kart dizilimini, seçili temasını ve düzen ayarlarını kaydeder / yükler.
+### Çalıştırma
+1. [Releases](https://github.com/fth2745/TrayHardwareMonitor/releases/latest) sayfasından `TrayHardwareMonitor-win-x64.zip` arşivini indirin.
+2. İstediğiniz bir klasöre çıkarın ve `TrayHardwareMonitor.exe` dosyasını çalıştırın.
+3. Sistem tepsisinde simgenin üzerine gelerek özeti görün, sol tıklayarak detay penceresini açın veya tarayıcıdan `http://localhost:8085` adresine gidin.
 
 ---
 
-## 🚀 Kurulum ve Çalıştırma
+## Kaynak Kod
 
-### Sistem Gereksinimleri
-- **İşletim Sistemi:** Windows 10 veya Windows 11 (64-bit)
-- **Çalışma Zamanı:** [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
-- **Ayrıcalık:** Düşük seviyeli CPU/Anakart sensörlerine erişebilmek için Yönetici (Administrator) hakları gereklidir (Uygulama bildiriminde gömülüdür).
-
-### Hazır Sürüm ile Başlatma
-1. [Releases](https://github.com/fth2745/TrayHardwareMonitor/releases) sayfasından en güncel paketi indirin.
-2. Arşivi istediğiniz bir klasöre çıkartın.
-3. `TrayHardwareMonitor.exe` dosyasını çalıştırın.
-4. Sistem tepsisindeki dinamik simgeden sisteminizi anlık izleyin veya tarayıcınızdan `http://localhost:8085` adresini açın!
-
----
-
-## 🛠️ Kaynak Koddan Derleme
-
-Projeyi yerel ortamınızda derlemek için .NET 8 SDK yüklü olmalıdır:
+Kaynak kodları [MYPROJECTCODES/TrayHardwareMonitor-code](https://github.com/fth2745/MYPROJECTCODES/tree/main/TrayHardwareMonitor-code) altında tutulmaktadır.
 
 ```powershell
-# 1. Repoyu klonlayın
-git clone https://github.com/fth2745/TrayHardwareMonitor.git
-cd TrayHardwareMonitor
-
-# 2. Release modunda derleyin
+# Release derlemesi
 dotnet build -c Release
 
-# 3. Dağıtım klasörünü oluşturun
-dotnet publish -c Release -r win-x64 --no-self-contained -o ./publish
+# Dağıtım paketi
+dotnet publish -c Release -r win-x64 --no-self-contained -o ./github-release
 ```
 
 ---
 
-## 🔒 Güvenlik ve Gizlilik
+## Güvenlik ve Gizlilik
 
-- **%100 Çevrimdışı (Zero Telemetry):** Donanım bilgileriniz veya kullanım verileriniz asla internete aktarılmaz.
-- **Yerel Ağ Dışına Kapalı:** Dahili HTTP sunucusu yalnızca yerel ağınızda (`LAN`) dinleme yapar, harici port yönlendirmesi yapılmadıkça dış dünyaya tamamen kapalıdır.
-- **Şeffaf Açık Kaynak:** Tüm kaynak kodlar incelenebilir; gömülü reklam, madencilik veya arka kapı barındırmaz.
+- **%100 yerel:** Dış sunuculara veri göndermez.
+- **Same-origin yapılandırma koruması:** `POST /api/v2/config` üçüncü parti tarayıcı kaynaklarından (cross-origin) gelen istekleri `403 Forbidden` ile reddeder.
+- **Kritik süreç koruması:** `System`, `csrss`, `lsass`, `dwm`, `explorer` gibi Windows süreçleri sonlandırılamaz; sonlandırma öncesi PID-ad doğrulaması yapılır.
 
 ---
 
-## 📄 Lisans
+## Lisans
 
-Bu proje **[MIT Lisansı](LICENSE)** altında lisanslanmıştır. 
-Donanım tarama çekirdeği **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)** projesine dayanmaktadır.
+Bu proje **[MIT Lisansı](LICENSE)** ile lisanslanmıştır.
+Donanım okuma altyapısı [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) ve QR kod üretimi [QRCoder](https://github.com/codebude/QRCoder) kütüphanelerini kullanır.
